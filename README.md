@@ -110,3 +110,15 @@ python train.py --name n1 --preset 512x20 --data-dir ./dit3_data \
 - **Height Target (`z`):** Raw MuJoCo world-frame `Z` in meters (`Z = 0` at the world floor/ground plane; no scale, offset, or rounding).
 - **Pixel Decoding:** Grid stride `S_CELL = 8.0` px (`u = (x + off_x) * 8.0`, `v = (y + off_y) * 8.0`), ray-plane intersected at `z` and shifted by `-base` into the robot-base frame.
 - **Gripper Channel:** Appended as the last heatmap channel (`index = len(classes)`, `ykind = two_fold`) and competes by score for one of the `16` object slots.
+
+---
+
+## Repository Structure & Full Pipeline
+
+- `infer.py` — Standalone `RageVLAPolicy` Python API, `--demo` check, and `--serve` batched TCP policy server.
+- `train.py` — Flow-matching DiT training (`s1` `384x12` and `n1` `512x20`) on `dit3_data/`.
+- `rage_vla/` — Core model and perception modules (`dit.py`, `perception.py`, `symmetry.py`, `wire.py`).
+- `augment/` — LIBERO trajectory augmentation pipeline (re-layouts, fixture swaps, scene/surface transplants, and `paraphrases/`).
+- `perception/` — Perception adapter training (`train_agent3.py`, `train_wrist4.py`), MuJoCo view rendering (`prep_views.py`, `render_pack.py`, `pack_both.py`), and DiT3 feature extraction (`pipeline3.py`).
+- `eval/` — LIBERO / LIBERO-PRO rollout evaluation harness (`run_eval.py`, `rollout_worker.py`, `build_pro_table.py`, `pro_table_summary.py`).
+
