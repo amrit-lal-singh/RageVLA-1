@@ -218,7 +218,7 @@ def merge(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["plan", "gen", "status", "merge", "slim"]); ap.add_argument("--out", required=True)
     ap.add_argument("--data", default=os.path.expanduser("./data/libero_demos_all"))
-    ap.add_argument("--bddl-root", default=os.path.expanduser("~/rvla_ws/third_party/LIBERO/libero/libero/bddl_files"))
+    ap.add_argument("--bddl-root", default=os.path.expanduser("./third_party/LIBERO/libero/libero/bddl_files"))
     ap.add_argument("--shard", default="0/1"); ap.add_argument("--machine", default=socket.gethostname().split(".")[0])
     ap.add_argument("--workers", type=int, default=24); ap.add_argument("--round", type=int, default=0)
     ap.add_argument("--kinds", default="orig,tp,surf"); ap.add_argument("--tasks", default="all"); ap.add_argument("--limit-jobs", type=int, default=0)

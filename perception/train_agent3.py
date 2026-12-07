@@ -145,7 +145,22 @@ class Head(nn.Module):
 head = Head(K + 1, len(LAY)).to(dev); npar = sum(p.numel() for p in head.parameters()); head_c = torch.compile(head)
 print("attention kernel:", dino.config._attn_implementation, flush=True)
 (run / "model.txt").write_text(f"{head}\nparams {npar}\nbackbone {a.dino} layers {LAY}\nargs {vars(a)}\nclasses {classes} + gripper\n"); print(f"head params {npar:,}", flush=True)
-sys.path.insert(0, str(Path(__file__).parent)); from objpose import decode
+def decode(out, thr=0.3, max_obj=12):
+    hm, off, yaw, z = out
+    p = torch.sigmoid(hm)[0]
+    mp = F.max_pool2d(p[None], 3, 1, 1)[0]
+    pk = ((p == mp) & (p > thr)).nonzero().cpu().numpy()
+    res = []
+    for c, y, x in pk:
+        res.append(dict(
+            cls=int(c),
+            u=float((x + off[0, 0, y, x].item()) * 8.0),
+            v=float((y + off[0, 1, y, x].item()) * 8.0),
+            score=float(p[c, y, x].item()),
+            yaw=float(np.arctan2(yaw[0, 0, y, x].item(), yaw[0, 1, y, x].item())),
+            z=float(z[0, 0, y, x].item()),
+        ))
+    return sorted(res, key=lambda r: -r["score"])[:max_obj]
 
 
 def focal(logit, gt, ign):

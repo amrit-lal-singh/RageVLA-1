@@ -14,7 +14,7 @@ usage: build_pro_table.py --out outputs/libero_pro_table [--procs 20]"""
 import argparse, json, os, re, sys, zipfile, pickle
 from pathlib import Path
 from multiprocessing import Pool
-ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--procs", type=int, default=20); ap.add_argument("--pro", default=os.path.expanduser("~/rvla_ws/third_party/LIBERO-PRO")); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--procs", type=int, default=20); ap.add_argument("--pro", default=os.path.expanduser("./third_party/LIBERO-PRO")); a = ap.parse_args()
 PRO = Path(a.pro); LL = PRO / "libero/libero"; OUT = Path(a.out).resolve(); sys.path.insert(0, str(PRO))
 SUITES = ["libero_goal", "libero_spatial", "libero_10", "libero_object"]; MAXSTEPS = {"libero_goal": 300, "libero_spatial": 220, "libero_10": 520, "libero_object": 280}
 COLS = {"std": "", "obj": "_object", "pos": "_swap", "sem": "_lan", "task": "_task", "env": "_env"}

@@ -43,8 +43,8 @@ def args():
     ap.add_argument("--agent-ckpt", required=False, default=""); ap.add_argument("--wrist-ckpt", default=""); ap.add_argument("--manifest", default="")
     ap.add_argument("--clip", default="wkcn/TinyCLIP-ViT-40M-32-Text-19M-LAION400M"); ap.add_argument("--ref-tasks", default=str(ROOT / "outputs/dit_data/dit_tasks.json"))
     ap.add_argument("--max-frames", type=int, default=512, help="GPU batch (frames)"); ap.add_argument("--port", type=int, default=5591)
-    ap.add_argument("--libero-python", default=str(HOME / "rvla_ws/envs/libero/bin/python")); ap.add_argument("--augment-root", default=str(HOME / "rvla_ws/augmentation"))
-    ap.add_argument("--libero-root", default=str(HOME / "rvla_ws/third_party/LIBERO")); ap.add_argument("--nice", type=int, default=5)
+    ap.add_argument("--libero-python", default="python"); ap.add_argument("--augment-root", default=".")
+    ap.add_argument("--libero-root", default="./third_party/LIBERO"); ap.add_argument("--nice", type=int, default=5)
     ap.add_argument("--worker-id", type=int, default=0)
     ap.add_argument("--allow-missing", action="store_true", help="final: build the batch without trajectories whose parts are missing (persistent render errors)")
     return ap.parse_args()
@@ -158,7 +158,7 @@ def run(a):
     if a.save_renders: (out / "renders").mkdir(exist_ok=True)
 
     import torch, torch.nn.functional as F
-    from dit_tokens3 import TokenBuilder3
+    from rage_vla.perception import TokenBuilder3
     from transformers import CLIPModel
     dev = "cuda"; t_load = time.time()
     tb = TokenBuilder3(agent_ckpt=a.agent_ckpt, wrist_ckpt=a.wrist_ckpt, dev=dev)

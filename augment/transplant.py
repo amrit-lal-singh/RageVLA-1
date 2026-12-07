@@ -332,7 +332,7 @@ def gen(a):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["plan", "gen"])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--bddl-root", default=os.path.expanduser("~/rvla_ws/third_party/LIBERO/libero/libero/bddl_files"))
+    ap.add_argument("--bddl-root", default=os.path.expanduser("./third_party/LIBERO/libero/libero/bddl_files"))
     ap.add_argument("--data", default=os.path.expanduser("./data/libero_demos_all"))
     ap.add_argument("--pairs", default="all", help="all | A | B | R | E | comma list of pair uids")
     ap.add_argument("--kinds", default="A,B,R,E", help="plan: which kinds of pairs to build")

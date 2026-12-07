@@ -3,7 +3,7 @@
 
 Stage 0 (--stage 0): builds outputs/dit_data/traj.json and outputs/dit_data/actions.npy
    original LIBERO demos  ./data/libero_demos_all/*_demo.hdf5            (states + actions; non-standard tasks, e.g. *_SWAP variants, are skipped)
-   augmented successes    ~/rvla_ws/augmentation/out/farm_full/<suite>_<tid>/demo_*__{pick,dest,swap,props}__r0.{npz,json}  ('runtime' is NOT used)
+   augmented successes    ./outputs/farm_full/<suite>_<tid>/demo_*__{pick,dest,swap,props}__r0.{npz,json}  ('runtime' is NOT used)
    traj.json = {"args":..., "tasks":[sorted LIBERO task names], "trajs":[{id, source 'orig'|'aug', file, key, task, suite, tid, task_id, instruction, type, n_steps, offset, phase, val}]}
    (offset = row of the trajectory's first action in actions.npy (float32 (T,7), all trajectories concatenated); val = md5('stem|job|attempt') % 20 == 0, the rule of the perception trainings)
    samples = (trajectory, t) with t = phase, phase+stride, ...; phase = crc32(source|file|key) % stride (seeded per trajectory).
@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts" / "wrist"))
 os.environ.setdefault("MUJOCO_GL", "egl")
 HOME = Path.home()
-DEMOS = HOME / "rvla_ws/data/libero_demos_all"; FARM = HOME / "rvla_ws/augmentation/out/farm_full"; OUT = ROOT / "outputs" / "dit_data"
+DEMOS = ROOT / "data/libero_demos_all"; FARM = ROOT / "outputs/farm_full"; OUT = ROOT / "outputs" / "dit_data"
 TYPES = ("pick", "dest", "swap", "props"); SIZE, IN, GMAX = 256, 224, 40; MAX_WORKERS = 20
 SUITES = ("libero_10", "libero_90", "libero_spatial", "libero_object", "libero_goal")
 
