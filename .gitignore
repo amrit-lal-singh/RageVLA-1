@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.npz
+*.npy
+*.tar
+*.zip
+runs/
+outputs/
+dit3_data/
+.env
+.DS_Store
